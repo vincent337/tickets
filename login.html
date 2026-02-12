@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team12 Cinema - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a0033 50%, #0f0f23 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20px 30px, #fff5, #fff0),
+                radial-gradient(2px 2px at 40px 70px, #ff00ff20, transparent),
+                radial-gradient(1px 1px at 90px 40px, #00ffff30, transparent),
+                radial-gradient(1px 1px at 130px 80px, #ff008020, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: float 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(360deg); }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+        }
+
+        .box {
+            width: 90%;
+            max-width: 450px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            margin: 12px 0;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(78,205,196,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255,107,107,0.4);
+        }
+
+        .theatre-banner {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 2rem 0;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite, marquee 15s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100vw); }
+        }
+
+        .screen {
+            background: linear-gradient(145deg, #333, #555);
+            padding: 20px;
+            margin: 2rem 0;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .screen::before {
+            content: '🎬 SCREEN 🎬';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            margin: 2rem 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .seat {
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, #555, #444);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(78,205,196,0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .seat:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: #4ecdc4;
+            box-shadow: 0 10px 25px rgba(78,205,196,0.3);
+        }
+
+        .seat:hover::before {
+            opacity: 1;
+        }
+
+        .seat.selected {
+            background: linear-gradient(145deg, #4ecdc4, #44a08d);
+            color: #000;
+            animation: pulse 0.6s ease-out;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 20px rgba(78,205,196,0.6);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .info {
+            background: rgba(255,255,255,0.08);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .info span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .box { margin: 1rem; padding: 2rem; }
+            .seats { grid-template-columns: repeat(8, 1fr); gap: 8px; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="box glass" id="loginPage">
+    <h2>🎟️ Welcome</h2>
+    <input id="name" placeholder="Your Name" required>
+    <input id="contact" placeholder="Contact Number" maxlength="10" inputmode="numeric" 
+           oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+    <button onclick="login()">Continue to Booking ✨</button>
+</div>
+
+<!-- BOOKING PAGE -->
+<div id="bookingPage" class="hidden">
+    <div class="theatre-banner glass">🎬 Team-12 Cinema - Trichy's Premium Experience 🎬</div>
+    
+    <div class="box glass">
+        <h2>Select Show</h2>
+        
+        <select id="movie">
+            <option value="">🎥 Choose Movie</option>
+            <option>Jana Nayagan</option>
+            <option>Jailer 2</option>
+            <option>Kanchana 4</option>
+            <option>Benz</option>
+            <option>With Love</option>
+        </select>
+
+        <select id="time">
+            <option value="">🕒 Show Time</option>
+            <option>10:00 AM</option>
+            <option>2:00 PM</option>
+            <option>6:00 PM</option>
+            <option>9:00 PM</option>
+            <option>12:00 AM</option>
+        </select>
+
+        <div class="screen"></div>
+        <div class="seats" id="seatsContainer"></div>
+
+        <div class="info">
+            <p>Selected Seats: <span id="seatCount">0</span></p>
+            <p>Total Amount: ₹<span id="price">0</span></p>
+        </div>
+
+        <button onclick="book()">🎫 Book Golden Seats Now!</button>
+    </div>
+</div>
+
+<script>
+    let selectedSeats = [];
+    const PRICE = 150;
+
+    // Your existing JavaScript remains exactly the same
+    function login() {
+        const nameInput = document.getElementById("name");
+        const contactInput = document.getElementById("contact");
+
+        if (contactInput.value.length !== 10) {
+            alert("Contact number must be exactly 10 digits");
+            return;
+        }
+
+        const data = {
+            name: nameInput.value,
+            contact: contactInput.value
+        };
+
+        fetch("http://localhost:5000/api/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(user => {
+            localStorage.setItem("userId", user._id);
+            document.getElementById("loginPage").classList.add("hidden");
+            document.getElementById("bookingPage").classList.remove("hidden");
+        })
+        .catch(() => {
+            alert("Backend not running on port 5000");
+        });
+    }
+
+    const seatsContainer = document.getElementById("seatsContainer");
+
+    for (let i = 1; i <= 100; i++) {
+        const seat = document.createElement("div");
+        seat.className = "seat";
+        seat.innerText = i;
+        seat.onclick = () => toggleSeat(seat, i);
+        seatsContainer.appendChild(seat);
+    }
+
+    function toggleSeat(seat, num) {
+        if (selectedSeats.includes(num)) {
+            selectedSeats = selectedSeats.filter(s => s !== num);
+            seat.classList.remove("selected");
+        } else {
+            selectedSeats.push(num);
+            seat.classList.add("selected");
+        }
+
+        document.getElementById("seatCount").innerText = selectedSeats.length;
+        document.getElementById("price").innerText = selectedSeats.length * PRICE;
+    }
+
+    function book() {
+        const movie = document.getElementById("movie").value;
+        const time = document.getElementById("time").value;
+
+        if (!movie || !time) {
+            alert("Select movie and time");
+            return;
+        }
+
+        if (selectedSeats.length === 0) {
+            alert("Select at least one seat");
+            return;
+        }
+
+        const booking = {
+            movie,
+            time,
+            seats: selectedSeats.length,
+            seatNumbers: selectedSeats,
+            price: selectedSeats.length * PRICE,
+            userId: localStorage.getItem("userId")
+        };
+
+        fetch("http://localhost:5000/api/book", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(booking)
+        })
+        .then(res => res.json())
+        .then(() => {
+            alert("🎉 Ticket Booked Successfully!");
+            window.print();
+        })
+        .catch(() => {
+            alert("Booking failed – backend check pannu 🔧");
+        });
+    }
+</script>
+</body>
+</html>
